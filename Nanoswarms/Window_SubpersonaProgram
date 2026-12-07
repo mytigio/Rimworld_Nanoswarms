@@ -48,5 +48,9 @@ namespace Nanoswarms
                         ((_compBuildingDigitalMind.Reprogrammable) ? x.AllowedForSwarms() : x.AllowedForSwarmCosmetic()));
         }
 
+        public void DrawGenes(Rect rect)
+        {
+            base.DrawGenes(rect);   
+        }
     }
 }
