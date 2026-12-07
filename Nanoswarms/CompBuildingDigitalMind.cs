@@ -229,12 +229,15 @@ namespace Nanoswarms
         private void InitiateReprogram()
         {
             if (!_compPower.PowerOn) return;
+            /*
             var creationWindow = new Window_SubpersonaProgram(this, null)
                 {
                     disableAndroidHardwareLimitation = false
                 };
 
             Find.WindowStack.Add(creationWindow);
+            */
+            NanoswarmsHelper.WriteLog("Cannot open reprogramming window.", NanoswarmsHelper.LogType.Warning);
         }
 
         public override void CompTickRare()
