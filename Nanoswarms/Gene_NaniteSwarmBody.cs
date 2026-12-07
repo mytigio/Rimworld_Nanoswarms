@@ -18,10 +18,17 @@ namespace Nanoswarms
 
 	    public Hediff_NanoswarmProjectionBody ProjectionBody
 	    {
-		    get => _projectionBody;
+		    get
+		    {
+			    if (_projectionBody != null) return _projectionBody;
+			    Hediff output;
+			    pawn.health.hediffSet.TryGetHediff(mytNSDefOf.mytNS_NanoswarmProjectionBody, out output);
+			    _projectionBody = (Hediff_NanoswarmProjectionBody)output;
+			    return _projectionBody;
+		    }
 		    set => _projectionBody = value;
 	    }
-	    
+
 
 	    public Gene_Resource Resource => this;
 

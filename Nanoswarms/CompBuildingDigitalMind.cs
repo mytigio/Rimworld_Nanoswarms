@@ -111,7 +111,7 @@ namespace Nanoswarms
                             defaultDesc = "mytNS_SpawnProjectionDesc".Translate(),
                             icon = ContentFinder<Texture2D>.Get("UI/Gizmos/FormProjection")
                         };
-                        formProjectionAction.Disabled = (desync.Severity >= 0.9f);
+                        formProjectionAction.Disabled = (desync != null && desync.Severity >= 0.9f);
                         gizmosExtra.Add(formProjectionAction);
                     } else if (StoredMindSpawned() && !ReprogrammingJobReady() && !_isBodyForming)
                     {

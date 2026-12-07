@@ -176,6 +176,184 @@
             <li Class="Nanoswarms.HediffCompProperties_DisableNanoSwarm" />
         </comps>
     </HediffDef>
+
+    <HediffDef>
+        <defName>mytNS_AnimalControlArray</defName>
+        <label>control array</label>
+        <labelNoun>a control array</labelNoun>
+        <description>A small cluster of nanobots embedded into the brain. Can rewire the brain to give control of the subject.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <initialSeverity>0.001</initialSeverity>
+        <stages>
+            <li>
+                <label>strong signal</label>
+                <minSeverity>0.0</minSeverity>
+            </li>
+            <li>
+                <label>deconstruction begun</label>
+                <minSeverity>0.25</minSeverity>
+                <capMods>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <setMax>0.80</setMax>
+                    </li>
+                </capMods>
+                <mentalStateGivers>
+                    <li>
+                        <mentalState>ManhunterPermanent</mentalState>
+                        <mtbDays>1.0</mtbDays>
+                    </li>
+                </mentalStateGivers>
+                <hediffGivers>
+                    <li Class="Nanoswarms.HediffGiver_RandomWithSeverityNoLetter">
+                        <hediff>ElectricalBurn</hediff>
+                        <Severity>1</Severity>
+                        <mtbDays>0.2</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                </hediffGivers>
+            </li>
+            <li>
+                <label>severe destabilization</label>
+                <minSeverity>0.75</minSeverity>
+                <capMods>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <setMax>0.40</setMax>
+                    </li>
+                </capMods>
+                <mentalStateGivers>
+                    <li>
+                        <mentalState>ManhunterPermanent</mentalState>
+                        <mtbDays>0.1</mtbDays>
+                    </li>
+                </mentalStateGivers>
+                <hediffGivers>
+                    <li Class="Nanoswarms.HediffGiver_RandomWithSeverityNoLetter">
+                        <hediff>ElectricalBurn</hediff>
+                        <Severity>1</Severity>
+                        <mtbDays>0.1</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                    <li Class="Nanoswarms.HediffGiver_RandomWithSeverityNoLetter">
+                        <hediff>Shredded</hediff>
+                        <mtbDays>0.2</mtbDays>
+                        <Severity>1.0</Severity>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                </hediffGivers>
+            </li>
+            <li>
+                <label>complete denaturization</label>
+                <minSeverity>1.0</minSeverity>
+                <destroyPart>true</destroyPart>
+            </li>
+        </stages>
+        <comps>
+            <li Class="VEF.AnimalBehaviours.HediffCompProperties_Draftable">
+                <makeNonFleeingToo>true</makeNonFleeingToo>
+            </li>
+            <li Class="HediffCompProperties_GiveAbility">
+                <abilityDefs>
+                    <li>mytNS_AnimalKill</li>
+                </abilityDefs>
+            </li>
+            <li Class="HediffCompProperties_SeverityPerDay">
+                <severityPerDay>0.5</severityPerDay>
+            </li>
+        </comps>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>mytNS_HumanControlArray</defName>
+        <label>control array</label>
+        <labelNoun>a control array</labelNoun>
+        <description>A small cluster of nanobots embedded into the brain. Can rewire the brain to give control of the subject.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <initialSeverity>0.01</initialSeverity>
+        <stages>
+            <li>
+                <label>strong signal</label>
+                <minSeverity>0.0</minSeverity>
+            </li>
+            <li>
+                <label>deconstruction begun</label>
+                <minSeverity>0.25</minSeverity>
+                <capMods>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <setMax>0.80</setMax>
+                    </li>
+                </capMods>
+                <mentalStateGivers>
+                    <li>
+                        <mentalState>BerserkPermanent</mentalState>
+                        <mtbDays>1</mtbDays>
+                    </li>
+                </mentalStateGivers>
+                <hediffGivers>
+                    <li Class="Nanoswarms.HediffGiver_RandomWithSeverityNoLetter">
+                        <hediff>ElectricalBurn</hediff>
+                        <Severity>1</Severity>
+                        <mtbDays>0.2</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                </hediffGivers>
+            </li>
+            <li>
+                <label>severe destabilization</label>
+                <minSeverity>0.75</minSeverity>
+                <capMods>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <setMax>0.40</setMax>
+                    </li>
+                </capMods>
+                <mentalStateGivers>
+                    <li>
+                        <mentalState>BerserkPermanent</mentalState>
+                        <mtbDays>0.2</mtbDays>
+                    </li>
+                </mentalStateGivers>
+                <hediffGivers>
+                    <li Class="Nanoswarms.HediffGiver_RandomWithSeverityNoLetter">
+                        <hediff>ElectricalBurn</hediff>
+                        <Severity>1</Severity>
+                        <mtbDays>0.1</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                    <li Class="Nanoswarms.HediffGiver_RandomWithSeverityNoLetter">
+                        <hediff>Shredded</hediff>
+                        <mtbDays>0.2</mtbDays>
+                        <Severity>1</Severity>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                </hediffGivers>
+            </li>
+            <li>
+                <label>complete denaturization</label>
+                <minSeverity>1.0</minSeverity>
+                <destroyPart>true</destroyPart>
+            </li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_SeverityPerDay">
+                <severityPerDay>0.25</severityPerDay>
+            </li>
+        </comps>
+    </HediffDef>
     
     <!-- Skill hediffs for level 10 -->
     <HediffDef ParentName="ImplantHediffBase">
@@ -526,16 +704,30 @@
     </HediffDef>
     <HediffDef ParentName="ImplantHediffBase">
         <defName>mytNS_plants20</defName>
-        <label>grenade launcher</label>
-        <labelNoun>a nanite grenade launcher</labelNoun>
-        <description>The swarm forms into a scoop and lobs a clump of nanites programmed to disintegrate everything nearby.</description>
+        <label>mass harvest protocol</label>
+        <labelNoun>a mass harvest protocol</labelNoun>
+        <description>Release a burst of nanites in a large ring, disassembling all nearby plants and leaving behind the harvests.</description>
         <isBad>false</isBad>
+        <comps>
+            <li Class="HediffCompProperties_GiveAbility">
+                <abilityDefs>
+                    <li>mytNS_MassHarvest</li>
+                </abilityDefs>
+            </li>
+        </comps>
     </HediffDef>
     <HediffDef ParentName="ImplantHediffBase">
         <defName>mytNS_social20</defName>
-        <label>grenade launcher</label>
-        <labelNoun>a nanite grenade launcher</labelNoun>
-        <description>The swarm forms into a scoop and lobs a clump of nanites programmed to disintegrate everything nearby.</description>
+        <label>mind invasion protocol</label>
+        <labelNoun>a brain invasion protocol</labelNoun>
+        <description>Reprogram nanobots in the swarm to invade and begin to manually fire neurons in the target.  Grants temporary control over an enemy pawn, however they will die within 24 hours.</description>
         <isBad>false</isBad>
+        <comps>
+            <li Class="HediffCompProperties_GiveAbility">
+                <abilityDefs>
+                    <li>mytNS_HumanControl</li>
+                </abilityDefs>
+            </li>
+        </comps>
     </HediffDef>
 </Defs>

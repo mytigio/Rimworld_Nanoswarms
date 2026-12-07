@@ -123,15 +123,16 @@
     <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
     <aiCanUse>true</aiCanUse>
     <targetRequired>true</targetRequired>
-    <cooldownTicksRange>300000</cooldownTicksRange>
+    <cooldownTicksRange>600000</cooldownTicksRange>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <verbProperties>
-      <verbClass>Verb_CastAbilityTouch</verbClass>
-      <range>-1</range>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>4.9</range>
       <drawAimPie>true</drawAimPie>
       <warmupTime>3.0</warmupTime>
       <targetParams>
         <canTargetHumans>false</canTargetHumans>
+        <canTargetPawns>true</canTargetPawns>
         <canTargetAnimals>true</canTargetAnimals>
         <canTargetSubhumans>false</canTargetSubhumans>
         <canTargetEntities>false</canTargetEntities>
@@ -142,7 +143,133 @@
       <li Class="Nanoswarms.CompProperties_AbilityNaniteCost">
         <naniteCost>0.20</naniteCost>
       </li>
-      <li Class="Nanoswarms.CompProperties_AbilityAnimalControl" />
+      <li Class="Nanoswarms.CompProperties_AbilityControl">
+        <hediffDef>mytNS_AnimalControlArray</hediffDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>mytNS_AnimalKill</defName>
+    <label>destroy brain</label>
+    <description>Turn the nanites controlling an animals mind against the brain, dismantling and destroying the brain almost instantly.</description>
+    <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
+    <aiCanUse>false</aiCanUse>
+    <targetRequired>False</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <cooldownTicksRange>30000</cooldownTicksRange> <!-- 12 hours -->
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>4.9</range>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <warmupTime>1.0</warmupTime>
+      <targetable>false</targetable>      
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>MissingBodyPart</hediffDef>
+        <onlyBrain>true</onlyBrain>
+        <onlyApplyToSelf>true</onlyApplyToSelf>
+        <replaceExisting>true</replaceExisting>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>mytNS_AnimalTame</defName>
+    <label>tame animal</label>
+    <description>Rewire the animal brain to instantly tame the creature, then expel the nanites.</description>
+    <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
+    <aiCanUse>false</aiCanUse>
+    <targetRequired>False</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <cooldownTicksRange>30000</cooldownTicksRange> <!-- 12 hours -->
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>4.9</range>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <warmupTime>1.0</warmupTime>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityRemoveHediff">
+        <compClass>CompAbilityEffect_RemoveHediff</compClass>
+        <hediffDef>mytNS_AnimalControlArray</hediffDef>
+        <applyToSelf>true</applyToSelf>
+        <applyToTarget>false</applyToTarget>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>mytNS_HumanControl</defName>
+    <label>Human Control</label>
+    <description>Reprogram a portion of your nanite swarm to enter the mind of a nearby human and rearrange the neural pathways, granting control over them temporarily.</description>
+    <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
+    <aiCanUse>true</aiCanUse>
+    <targetRequired>true</targetRequired>
+    <cooldownTicksRange>900000</cooldownTicksRange>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>9.9</range>
+      <drawAimPie>true</drawAimPie>
+      <warmupTime>5.0</warmupTime>
+      <targetParams>
+        <canTargetHumans>true</canTargetHumans>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetSubhumans>false</canTargetSubhumans>
+        <canTargetEntities>false</canTargetEntities>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Nanoswarms.CompProperties_AbilityNaniteCost">
+        <naniteCost>0.50</naniteCost>
+      </li>
+      <li Class="Nanoswarms.CompProperties_AbilityControl">
+        <hediffDef>mytNS_HumanControlArray</hediffDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <AbilityDef>
+    <defName>mytNS_MassHarvest</defName>
+    <label>Mass Harvest</label>
+    <description>Send nanties out in a wave, harvesting all nearby plants instantly by dissolving away the stock and stem and leaving only the productive portions of each plant..</description>
+    <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
+    <aiCanUse>false</aiCanUse>
+    <targetRequired>false</targetRequired>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <useAverageTargetPositionForWarmupEffecter>true</useAverageTargetPositionForWarmupEffecter>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3.0</warmupTime>
+      <drawAimPie>true</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <range>12.9</range>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Nanoswarms.CompProperties_AbilityNaniteCost">
+        <naniteCost>0.05</naniteCost>
+      </li>
+      <li Class="Nanoswarms.CompProperties_AbilityMassHarvest" />
     </comps>
   </AbilityDef>
 

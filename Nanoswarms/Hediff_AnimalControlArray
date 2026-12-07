@@ -1,0 +1,40 @@
+using RimWorld;
+using Verse;
+
+namespace Nanoswarms
+{
+    public class Hediff_AnimalControlArray : HediffWithComps
+    {
+        public Faction FactionOfCaster;
+
+        public override void PostAdd(DamageInfo? dinfo)
+        {
+            if (FactionOfCaster != null)
+            {
+                NanoswarmsHelper.WriteLog($"Set faction of {pawn.Name} to {FactionOfCaster.Name}",
+                    NanoswarmsHelper.LogType.Debug);
+                pawn.SetFaction(FactionOfCaster);
+                pawn.drafter = new Pawn_DraftController(pawn)
+                {
+                    Drafted = true
+                };
+            }
+            else
+            {
+                NanoswarmsHelper.WriteLog($"No faction to set for {pawn.Name}",
+                    NanoswarmsHelper.LogType.Debug);
+            }
+            base.PostAdd(dinfo);
+        }
+        /*
+        public override void PostTick()
+        {
+            base.PostTick();
+            if (Severity <= 0.0f)
+            {
+                pawn.Kill(null, this);
+            }
+        }
+        */
+    }
+}
